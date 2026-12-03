@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support - Cartoon Box Push</title>
+  <style>
+    :root {
+      --bg-top: #dff2ff;
+      --bg-bottom: #fff7e9;
+      --card: #ffffff;
+      --border: #cbdceb;
+      --text: #24364e;
+      --muted: #5f7691;
+      --accent: #ff9f2e;
+      --accent-dark: #c96d0d;
+      --blue: #4c9aff;
+      --blue-dark: #2968c4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg-top) 0%, #f1f8ff 50%, var(--bg-bottom) 100%);
+      padding: 28px 16px 48px;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .lang-btn {
+      border: 2px solid #b6cbe0;
+      border-bottom-width: 4px;
+      background: #ffffff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .lang-btn:hover { background: #f3f8fd; }
+    .lang-btn.active {
+      background: var(--accent);
+      border-color: var(--accent-dark);
+      color: #ffffff;
+    }
+    .card {
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-bottom-width: 6px;
+      border-radius: 26px;
+      padding: 32px 28px;
+      box-shadow: 0 10px 28px rgba(36, 54, 78, 0.08);
+    }
+    .badge {
+      display: inline-block;
+      background: #fff4df;
+      color: #a85b0c;
+      border: 2px solid #f2cc8f;
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      color: var(--text);
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px dashed #e1ecf5;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 24px 0 10px;
+      color: #1f3d5c;
+    }
+    p, li {
+      font-size: 15px;
+      color: #334a66;
+      margin: 8px 0;
+    }
+    ul {
+      padding-left: 22px;
+      margin: 8px 0;
+    }
+    .faq-item {
+      background: #f8fbff;
+      border: 2px solid #dce9f5;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin: 12px 0;
+    }
+    .faq-q {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .contact-box {
+      margin-top: 16px;
+      background: #eef7ff;
+      border: 2px solid #bcd7f2;
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+    .link-btn {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--blue);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 9px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--blue-dark);
+      border-bottom-width: 4px;
+    }
+    .link-btn:hover { background: #3b8ef5; }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 22px;
+    }
+    .footer a { color: var(--muted); }
+    .section { display: none; }
+    .section.active { display: block; }
+    @media (max-width: 520px) {
+      .card { padding: 24px 18px; }
+      h1 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="lang-bar" role="tablist" aria-label="Language Selector">
+      <button class="lang-btn" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="zh-CN">简体中文</button>
+      <button class="lang-btn" data-lang="zh-TW">繁體中文</button>
+      <button class="lang-btn" data-lang="ja">日本語</button>
+      <button class="lang-btn" data-lang="ko">한국어</button>
+    </div>
+
+    <main class="card">
+      <!-- English -->
+      <article class="section" id="lang-en">
+        <span class="badge">App Support &amp; FAQ</span>
+        <h1>Cartoon Box Push Support</h1>
+        <div class="meta">
+          Classic Crate-Pushing Puzzle · 4,189 Offline Levels · iOS &amp; Android
+        </div>
+
+        <h2>How to Play</h2>
+        <ul>
+          <li><strong>Goal:</strong> Push all wooden crates onto the glowing star target tiles to clear the level.</li>
+          <li><strong>Controls:</strong> Swipe anywhere on the board, tap an open floor tile to auto-walk via pathfinding, tap an adjacent crate to push it, or toggle the on-screen D-Pad.</li>
+          <li><strong>Helpers:</strong> Use unlimited free <em>Undo</em>, instant <em>Reset</em>, 1-step <em>Hint</em>, or watch the full <em>Demo</em> anytime.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <div class="faq-q">How do I change the language or mute sound effects?</div>
+          <p>Tap the <strong>Settings</strong> button in the top-left corner of the Home screen to switch between English, Simplified Chinese, Traditional Chinese, Japanese, and Korean, or toggle sound effects on/off.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How do I hide or show the on-screen D-Pad?</div>
+          <p>During gameplay, tap the <strong>Pad / Swipe</strong> toggle button in the top-right bar to switch between showing the virtual D-Pad and full-screen swipe mode.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Does the game require an internet connection or collect personal data?</div>
+          <p>No. Cartoon Box Push is 100% offline with zero ads and zero personal data collection. All progress, best step counts, and star ratings are stored locally on your device.</p>
+        </div>
+
+        <h2>Contact Us</h2>
+        <div class="contact-box">
+          Have feedback, found a bug, or need assistance? Reach out anytime and we will reply as soon as possible:<br />
+          <strong>Support Email:</strong> <a href="mailto:YOUR_SUPPORT_EMAIL@example.com">YOUR_SUPPORT_EMAIL@example.com</a><br />
+          <a class="link-btn" href="./privacy_policy.html">View Privacy Policy</a>
+        </div>
+      </article>
+
+      <!-- Simplified Chinese -->
+      <article class="section" id="lang-zh-CN">
+        <span class="badge">技术支持与常见问题</span>
+        <h1>卡通推箱子 技术支持</h1>
+        <div class="meta">
+          经典益智推箱子 · 4,189 道离线精选关卡 · 支持 iOS 与 Android
+        </div>
+
+        <h2>玩法与操作说明</h2>
+        <ul>
+          <li><strong>过关目标：</strong>将所有木箱推到发光的星星目标点上即可过关，步数越接近参考步数越容易拿到三星！</li>
+          <li><strong>操作方式：</strong>支持全屏滑动连推、点击空地自动寻路走过去、点击相邻箱子推动，也支持随时开关屏幕底部的虚拟方向键。</li>
+          <li><strong>辅助功能：</strong>提供无限步免费「撤回」、一键「重置」，卡关时可点击「提示一步」或「演示通关」。</li>
+        </ul>
+
+        <h2>常见问题（FAQ）</h2>
+        <div class="faq-item">
+          <div class="faq-q">如何切换语言或开关音效？</div>
+          <p>点击游戏首页左上角的<strong>「设置」</strong>按钮，即可在简体中文、繁体中文、English、日本語、한국어之间实时切换，并自由开关游戏音效。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">如何隐藏或显示屏幕下方的虚拟方向键？</div>
+          <p>在游戏对局界面点击右上角的<strong>「按键 / 滑屏」</strong>按钮，即可随时隐藏虚拟方向键以获得更大的棋盘视野。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">游戏需要联网吗？会收集我的隐私数据吗？</div>
+          <p>完全不需要联网，且无广告、不收集任何个人数据。您的关卡进度、最佳步数与星级记录全部安全保存在本机本地。</p>
+        </div>
+
+        <h2>联系我们</h2>
+        <div class="contact-box">
+          如果您在游玩过程中遇到任何问题，或有宝贵建议，欢迎随时发邮件联系我们：<br />
+          <strong>技术支持邮箱：</strong> <a href="mailto:YOUR_SUPPORT_EMAIL@example.com">YOUR_SUPPORT_EMAIL@example.com</a><br />
+          <a class="link-btn" href="./privacy_policy.html">查看隐私政策</a>
+        </div>
+      </article>
+
+      <!-- Traditional Chinese -->
+      <article class="section" id="lang-zh-TW">
+        <span class="badge">技術支援與常見問題</span>
+        <h1>卡通推箱子 技術支援</h1>
+        <div class="meta">
+          經典益智推箱子 · 4,189 道離線精選關卡 · 支援 iOS 與 Android
+        </div>
+
+        <h2>玩法與操作說明</h2>
+        <ul>
+          <li><strong>過關目標：</strong>將所有木箱推到發光的星星目標點上即可過關，步數越精簡越容易獲得三星評價！</li>
+          <li><strong>操作方式：</strong>支援全螢幕滑動連推、點擊空地自動尋路、點擊相鄰木箱推動，並可隨時切換螢幕下方的虛擬方向鍵。</li>
+          <li><strong>輔助功能：</strong>提供無限步「撤回」、一鍵「重置」，卡關時可使用「提示一步」或「演示通關」。</li>
+        </ul>
+
+        <h2>常見問題（FAQ）</h2>
+        <div class="faq-item">
+          <div class="faq-q">如何切換語言或開關音效？</div>
+          <p>點擊首頁左上角的<strong>「設定」</strong>按鈕，即可即時切換繁體中文、簡體中文、English、日本語、한국어，並開關遊戲音效。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">如何隱藏或顯示虛擬方向鍵？</div>
+          <p>進入關卡後，點擊右上角的<strong>「按鍵 / 滑屏」</strong>按鈕即可隨時開關虛擬方向鍵。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">遊戲需要網路連線嗎？會收集個人資料嗎？</div>
+          <p>本遊戲為 100% 純離線單機，無廣告、不收集任何個人資料，所有進度與星級僅儲存在您的裝置本機中。</p>
+        </div>
+
+        <h2>聯絡我們</h2>
+        <div class="contact-box">
+          若您有任何問題、錯誤回報或建議，歡迎隨時來信聯絡：<br />
+          <strong>技術支援信箱：</strong> <a href="mailto:YOUR_SUPPORT_EMAIL@example.com">YOUR_SUPPORT_EMAIL@example.com</a><br />
+          <a class="link-btn" href="./privacy_policy.html">查看隱私權政策</a>
+        </div>
+      </article>
+
+      <!-- Japanese -->
+      <article class="section" id="lang-ja">
+        <span class="badge">サポート・よくある質問</span>
+        <h1>カートゥーン箱押し サポート</h1>
+        <div class="meta">
+          定番ロジックパズル · 全 4,189 ステージ · 完全オフライン対応
+        </div>
+
+        <h2>遊び方と操作</h2>
+        <ul>
+          <li><strong>クリア条件：</strong>すべての木箱を光る星マークのゴールに押し込むとステージクリアです。</li>
+          <li><strong>操作方法：</strong>スワイプ移動、空きマスをタップしての自動経路探索、隣接する木箱のタップ移動、切替可能なバーチャル方向キーに対応しています。</li>
+          <li><strong>サポート機能：</strong>回数無制限の「戻す」、ワンタップの「リセット」、1手進む「ヒント」、「自動デモ」をご利用いただけます。</li>
+        </ul>
+
+        <h2>よくある質問（FAQ）</h2>
+        <div class="faq-item">
+          <div class="faq-q">言語の変更や効果音のオン／オフはどこでできますか？</div>
+          <p>ホーム画面左上の<strong>「設定」</strong>ボタンから、日本語・英語・中国語（簡体/繁体）・韓国語の切り替えと効果音のオン／オフができます。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">画面下の方向キーを非表示にできますか？</div>
+          <p>プレイ画面右上の<strong>「キー / スワイプ」</strong>ボタンをタップすることで、いつでも表示・非表示を切り替えられます。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">インターネット接続や個人情報の提供は必要ですか？</div>
+          <p>いいえ、完全オフラインで広告も一切なく、個人情報は収集しません。進行データはお使いの端末内にのみ保存されます。</p>
+        </div>
+
+        <h2>お問い合わせ</h2>
+        <div class="contact-box">
+          ご不明点や不具合のご報告、ご要望がございましたら下記メールまでお気軽にお問い合わせください：<br />
+          <strong>サポートメール：</strong> <a href="mailto:YOUR_SUPPORT_EMAIL@example.com">YOUR_SUPPORT_EMAIL@example.com</a><br />
+          <a class="link-btn" href="./privacy_policy.html">プライバシーポリシーを見る</a>
+        </div>
+      </article>
+
+      <!-- Korean -->
+      <article class="section" id="lang-ko">
+        <span class="badge">고객 지원 및 FAQ</span>
+        <h1>카툰 상자밀기 고객 지원</h1>
+        <div class="meta">
+          정통 논리 퍼즐 · 4,189개 오프라인 스테이지 · iOS 및 Android 지원
+        </div>
+
+        <h2>게임 방법 및 조작</h2>
+        <ul>
+          <li><strong>목표:</strong> 모든 나무 상자를 반짝이는 별 목표 지점에 밀어 넣으면 스테이지를 클리어할 수 있습니다.</li>
+          <li><strong>조작:</strong> 화면 스와이프, 빈 바닥 탭 자동 길찾기, 인접한 상자 탭 이동 및 가상 방향키를 모두 지원합니다.</li>
+          <li><strong>편의 기능:</strong> 무제한 '되돌리기', 즉시 '초기화', 1단계 '힌트', '자동풀이' 데모를 언제든 사용할 수 있습니다.</li>
+        </ul>
+
+        <h2>자주 묻는 질문 (FAQ)</h2>
+        <div class="faq-item">
+          <div class="faq-q">언어 변경과 효과음 설정은 어디서 하나요?</div>
+          <p>홈 화면 왼쪽 상단의 <strong>'설정'</strong> 버튼을 누르면 한국어, 영어, 일본어, 중국어(간체/번체) 전환과 효과음 켜기/끄기가 가능합니다.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">화면 하단의 가상 방향키를 숨길 수 있나요?</div>
+          <p>게임 화면 오른쪽 상단의 <strong>'패드 / 스와이프'</strong> 버튼을 눌러 언제든지 방향키 표시 여부를 전환할 수 있습니다.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">인터넷 연결이나 개인정보 수집이 있나요?</div>
+          <p>아니요. 광고와 데이터 수집이 전혀 없는 100% 오프라인 게임이며, 모든 기록은 기기 내부에만 안전하게 저장됩니다.</p>
+        </div>
+
+        <h2>문의하기</h2>
+        <div class="contact-box">
+          게임 이용 중 문의 사항이나 버그 제보가 있으시면 언제든 아래 이메일로 연락해 주세요:<br />
+          <strong>지원 이메일:</strong> <a href="mailto:YOUR_SUPPORT_EMAIL@example.com">YOUR_SUPPORT_EMAIL@example.com</a><br />
+          <a class="link-btn" href="./privacy_policy.html">개인정보처리방침 보기</a>
+        </div>
+      </article>
+    </main>
+
+    <div class="footer">
+      © 2026 JDI Developer · Cartoon Box Push · <a href="./privacy_policy.html">Privacy Policy</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.lang-btn');
+      var sections = document.querySelectorAll('.section');
+
+      function setLang(code) {
+        sections.forEach(function (sec) {
+          sec.classList.toggle('active', sec.id === 'lang-' + code);
+        });
+        btns.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === code);
+        });
+        document.documentElement.lang = code;
+      }
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLang(btn.getAttribute('data-lang'));
+        });
+      });
+
+      var nav = (navigator.language || 'en').toLowerCase();
+      var initial = 'en';
+      if (nav.indexOf('zh') === 0) {
+        initial = (nav.indexOf('tw') !== -1 || nav.indexOf('hk') !== -1 || nav.indexOf('hant') !== -1) ? 'zh-TW' : 'zh-CN';
+      } else if (nav.indexOf('ja') === 0) {
+        initial = 'ja';
+      } else if (nav.indexOf('ko') === 0) {
+        initial = 'ko';
+      }
+      setLang(initial);
+    })();
+  </script>
+</body>
+</html>
